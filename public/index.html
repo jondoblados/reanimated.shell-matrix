@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shell-Matrix talker</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/xterm.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Shell-Matrix</h1><p id="status" role="status">Connecting</p><button id="reconnect" type="button" hidden>Reconnect</button></header>
+<main id="term" aria-label="Talker output"></main>
+<form id="gate" autocomplete="off" hidden>
+<label for="code">Access code</label>
+<input id="code" type="password" maxlength="100" required autocomplete="off">
+<button type="submit">Enter</button>
+<p id="gate-note" role="alert"></p>
+</form>
+<form id="form" autocomplete="off">
+<label for="line" id="label">Say</label>
+<input id="line" maxlength="500" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" autofocus>
+<button type="submit">Send</button>
+</form>
+<script src="vendor/xterm.js"></script>
+<script src="vendor/addon-fit.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
