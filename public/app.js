@@ -86,7 +86,11 @@ form.addEventListener("submit", e => {
   const text = line.value;
   ws.send(text);
   if (secret) term.write("\r\n");
-  else { term.write(text.replace(/[^ -~]/g, "?") + "\r\n"); if (text) history.push(text); }
+  else {
+    // The talker sends back what people say, so only answers to a question on the same line are shown here.
+    if (term.buffer.active.cursorX > 0) term.write(text.replace(/[^ -~]/g, "?") + "\r\n");
+    if (text) history.push(text);
+  }
   at = history.length;
   line.value = "";
 });
