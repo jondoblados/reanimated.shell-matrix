@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1>Shell-Matrix</h1><p id="status" role="status">Connecting</p><button id="reconnect" type="button" hidden>Reconnect</button></header>
+<header><h1>Shell-Matrix</h1><p id="status" role="status">Connecting</p><label id="auto-label" title="If the connection drops, try up to 3 times to get it back. You then sign in again."><input id="auto" type="checkbox" role="switch">Auto-reconnect</label><button id="reconnect" type="button" hidden>Reconnect</button></header>
 <main id="term" aria-label="Talker output"></main>
 <form id="gate" autocomplete="off" hidden>
 <label for="code">Access code</label>
