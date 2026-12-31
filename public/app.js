@@ -42,16 +42,15 @@ gate.addEventListener("submit", e => {
 
 function connect() {
   const saved = sessionStorage.getItem("talker-code");
-  if (!saved) return askCode();
   again.hidden = true; send.disabled = true; telnet = 0; setSecret(false);
   statusEl.textContent = "Connecting";
   term.reset();
-  const s = ws = new WebSocket(base + "/ws", ["talker", saved]);
+  const s = ws = new WebSocket(base + "/ws", saved ? ["talker", saved] : ["talker"]);
   s.binaryType = "arraybuffer";
   s.onopen = () => { gate.hidden = true; form.hidden = false; resize(); statusEl.textContent = "Connected"; send.disabled = false; line.focus(); };
   s.onmessage = e => term.write(typeof e.data === "string" ? e.data : filter(new Uint8Array(e.data)));
   s.onclose = e => {
-    if (e.code === 4003) { sessionStorage.removeItem("talker-code"); return askCode("That code is not right."); }
+    if (e.code === 4003) { sessionStorage.removeItem("talker-code"); return askCode(saved ? "That code is not right." : ""); }
     statusEl.textContent = e.code === 4029 ? "Too many attempts. Wait a minute." : e.code === 1013 ? "The talker is full" : "Disconnected"; send.disabled = true; again.hidden = false; setSecret(false); line.value = ""; };
 }
 

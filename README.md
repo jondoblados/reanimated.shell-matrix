@@ -2,7 +2,7 @@
 
 The web page for the Shell-Matrix talker, a NUTS-family chat server revived for the browser.
 
-Open it at https://jon.doblados.net/reanimated.shell-matrix/. You need an access code to connect.
+Open it at https://jon.doblados.net/reanimated.shell-matrix/. To sign up, choose a callsign and a password, then type the 6-digit code sent to your email address.
 
 - `public/` is the page. Every change to `main` is published to GitHub Pages.
 - The talker itself runs on Cloudflare Workers. Its code is not in this repository.
